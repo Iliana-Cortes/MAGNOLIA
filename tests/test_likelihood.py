@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.stats import multivariate_normal
 
-from magnolia.likelihood import Data, negative_log_likelihood, ou_kernel, predict
+from magnolia.likelihood import Data, negative_log_likelihood, ou_kernel
 
 
 def toy_data(seed=2):
@@ -30,11 +30,3 @@ def test_nll_matches_a_direct_gaussian():
 
     assert np.allclose(alpha, alpha_direct)
     assert nll == pytest.approx(expected, rel=1e-10)
-
-
-def test_prediction_follows_precise_data():
-    data = toy_data()
-    data.covariance = np.eye(55) * 1e-6
-    out = predict(data, 0.8, 1.3, 12.0, 4.0, data.time[:30])
-    assert np.allclose(out['mean'][0], data.flux[:30], atol=1e-2)
-    assert np.all(out['std'][0] < 0.05)

@@ -84,7 +84,7 @@ grid:
 # w_bounds: [0.01, 100]                   # w searched within these factors of its start
 # nightly: {max_gap: 1.5, clip: 5, same_night_tolerance: 0.02, same_spectra_covariance: true}
 # iccf: {lags: [0, 20, 0.1], realisations: 1000, seed: 5}   # also the ICCF, for comparison
-# plots: true                              # posterior.png and fit.png (needs matplotlib)
+# plots: true                              # posterior.png and lightcurves.png (needs matplotlib)
 n_jobs: -1                                # parallel jobs (-1: all cores)
 output: results/arp151
 '''
@@ -384,11 +384,11 @@ def _plots(result, directory, log):
     except ImportError:
         log('    no matplotlib: no plots (pip install "magnolia[plot]")')
         return
-    from .plotting import plot_fit, plot_posterior
+    from .plotting import plot_lightcurves, plot_posterior
     ax = plot_posterior(result)
     ax.figure.savefig(directory / 'posterior.png', dpi=130)
-    axes = plot_fit(result)
-    axes[0].figure.savefig(directory / 'fit.png', dpi=130)
+    axes = plot_lightcurves(result.lightcurves, errors=result.errors)
+    axes[0].figure.savefig(directory / 'lightcurves.png', dpi=130)
     plt.close('all')
 
 

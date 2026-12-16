@@ -43,6 +43,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ..plotting import HITS, TINTS
 from ..spectrum import C_KMS, SpectralModel
 
 QSOFITMORE = 'qsofitmore @ git+https://github.com/rudolffu/qsofitmore.git@4c5f6e4'   # 1.2.2, tested
@@ -311,18 +312,18 @@ class SpectrumFit:
         fig = plt.figure(figsize=(12, 9 if zooms else 6))
         grid = fig.add_gridspec(3 if zooms else 2, max(len(zooms), 1), height_ratios=(2.2, 0.8, 1.8)[:3 if zooms else 2])
         ax, ax_res = fig.add_subplot(grid[0, :]), fig.add_subplot(grid[1, :])
-        ax.plot(rest, d['flux'], color='0.15', lw=0.6, label='data')
-        ax.plot(rest, d['power_law'], color='#c47d00', ls='--', lw=1.1, label=f'power law (γ = {self.model.gamma:.2f})')
+        ax.plot(rest, d['flux'], color=HITS['dark_blue'], lw=0.6, label='data')
+        ax.plot(rest, d['power_law'], color=HITS['cyan'], ls='--', lw=1.1, label=f'power law (γ = {self.model.gamma:.2f})')
         if np.any(d['host'] != 0):
-            ax.plot(rest, d['host'], color='#785034', lw=1.1, label=f"host ({self.info.get('host_template')})")
-        ax.plot(rest, d['fe_ii'], color='#7b5aa3', lw=1.1, label='Fe II')
-        ax.plot(rest, d['model'], color='#1e50a2', lw=1.0, label='model')
+            ax.plot(rest, d['host'], color=HITS['green'], lw=1.1, label=f"host ({self.info.get('host_template')})")
+        ax.plot(rest, d['fe_ii'], color=HITS['yellow'], lw=1.1, label='Fe II')
+        ax.plot(rest, d['model'], color=HITS['magenta'], lw=1.0, label='model')
         ax.set_ylim(0, 1.1 * np.percentile(d['flux'], 99.7))
         ax.set_ylabel(r'$F_\lambda$ (observed)')
         ax.legend(fontsize=8, ncol=5, frameon=False)
         ax.set_title(f"{self.info.get('name')} (z = {z})", loc='left', fontsize=10)
-        ax_res.plot(rest, (d['flux'] - d['model']) / d['error'], color='0.15', lw=0.5)
-        ax_res.axhline(0, color='#1e50a2', lw=0.8)
+        ax_res.plot(rest, (d['flux'] - d['model']) / d['error'], color=HITS['dark_blue'], lw=0.5)
+        ax_res.axhline(0, color=HITS['magenta'], lw=0.8)
         ax_res.set_ylabel('(data − model) / σ')
         ax_res.set_title(f"χ²/N = {self.info['chi2_per_pixel']:.2f}", loc='right', fontsize=8)
         line_columns = [c for c in d.columns if c.startswith('line_')]
@@ -331,11 +332,11 @@ class SpectrumFit:
         for column, (low, high) in enumerate(zooms):
             ax_zoom = fig.add_subplot(grid[2, column])
             window = ((rest > low) & (rest < high)).to_numpy()
-            ax_zoom.plot(rest[window], (d['flux'] - d['continuum'])[window], color='0.15', lw=0.7)
+            ax_zoom.plot(rest[window], (d['flux'] - d['continuum'])[window], color=HITS['dark_blue'], lw=0.7)
             for c in line_columns:
                 ax_zoom.plot(rest[window], d[c][window], lw=0.9,
-                             color='#d80835' if variable.get(c[5:].rsplit('_', 1)[0], False) else '#007d62')
-            ax_zoom.plot(rest[window], d['lines'][window], color='#1e50a2', lw=1.2)
+                             color=HITS['magenta'] if variable.get(c[5:].rsplit('_', 1)[0], False) else TINTS['green'][60])
+            ax_zoom.plot(rest[window], d['lines'][window], color=HITS['dark_blue'], lw=1.2)
             ax_zoom.set_xlabel('Rest wavelength (Å)')
             ax_zoom.set_title('red: variable, green: constant, blue: all lines', loc='left', fontsize=8)
         for a in fig.axes:

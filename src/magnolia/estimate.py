@@ -12,7 +12,7 @@ import pandas as pd
 
 from . import __version__
 from .grid import delay_grid, delay_posterior, evaluate_grid, length_scale_grid, summarise
-from .likelihood import Data, predict
+from .likelihood import Data
 from .noise import noise_covariance
 from .response import responses
 
@@ -164,28 +164,6 @@ class FitResult:
         return (f"{self.lightcurves[1].name} vs {self.lightcurves[0].name}: delay (rest frame) "
                 f"mode {s['mode']:.2f} d, median {s['median']:.2f} "
                 f"+{s['p84'] - s['median']:.2f} -{s['median'] - s['p16']:.2f} d")
-
-    def predict(self, time=None, delay=None, length_scale=None, points=1000):
-        """
-        Model light curves at times `time` (default: points over the data,
-        original time units), at the maximum-likelihood grid point unless
-        delay / length_scale are given (b and w then re-optimised).
-        """
-        origin = self.settings['time_origin']
-        if time is None:
-            time = np.linspace(self.data.time.min(), self.data.time.max(), points) + origin
-        time = np.asarray(time, dtype=float)
-        if delay is None and length_scale is None:
-            params = self.best
-        else:
-            from .likelihood import fit_amplitudes
-            params = {'delay': self.best['delay'] if delay is None else delay,
-                      'length_scale': self.best['length_scale'] if length_scale is None else length_scale}
-            params.update(fit_amplitudes(self.data, params['length_scale'], params['delay'],
-                                         self.start['b'], self.start['w'], tuple(self.settings['w_bounds'])))
-        out = predict(self.data, params['b'], params['w'], params['length_scale'], params['delay'], time - origin)
-        out['time'] = time
-        return out
 
     def save(self, directory):
         """Write grid.csv, posterior.csv, lightcurves.csv, noise_covariance.csv and fit.json."""
