@@ -16,13 +16,18 @@ dependencies = [
     "scipy>=1.10",
     "pandas>=2.0",
     "joblib>=1.2",
+    "pyyaml>=6",
 ]
+
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Astronomy",
 ]
+
+[project.scripts]
+magnolia = "magnolia.cli:main"
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.6"]

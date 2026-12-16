@@ -1,0 +1,37 @@
+# Arp 151: Hβ and Hα against the 5100 A continuum of the same spectra (tutorial 02).
+#   magnolia run 02_lines_vs_5100.yaml
+# All three light curves come from the spectra: nightly errors, estimated together
+# (group `spectra`), with their correlation. The two outlier spectra are left out.
+
+spectral_model: ../data/arp151_components.csv
+filters: ../data/arp151_filters.csv
+line_windows: ../data/arp151_line_windows.csv
+
+lightcurves:
+  5100A:
+    file: ../data/lightcurves/arp151_5100A.csv
+    filter: 5100A
+    errors: nightly
+    drop: ../data/arp151_outlier_nights.csv
+  Hβ:
+    file: ../data/lightcurves/arp151_Hbeta.csv
+    line: Hβ
+    errors: nightly
+    drop: ../data/arp151_outlier_nights.csv
+  Hα:
+    file: ../data/lightcurves/arp151_Halpha.csv
+    line: Hα
+    errors: nightly
+    drop: ../data/arp151_outlier_nights.csv
+
+fits:
+  - [5100A, Hβ]
+  - [5100A, Hα]
+
+grid:
+  delays: {min: 0, max: 20, points: 100}
+  length_scales: {min: 1, max: 100, points: 100}
+
+iccf: {lags: [0, 20, 0.1], realisations: 1000, seed: 5}
+n_jobs: -1
+output: ../results/cli/02_lines_vs_5100

@@ -20,6 +20,14 @@ jupyter lab                            # or: jupyter nbconvert --to notebook --e
 Each fit evaluates a 100 x 100 grid of delays and length scales; on 16 cores that takes about a
 minute (`N_JOBS = -1` uses every core). Results are written to `results/`.
 
+The same fits from the command line, with the files in [`configs/`](configs/) (results in `results/cli/`):
+
+```bash
+cd configs
+magnolia check 01_lines_vs_V.yaml
+magnolia run 01_lines_vs_V.yaml      # also 02_lines_vs_5100.yaml, 03_M1_M3_vs_M2.yaml
+```
+
 ## Data
 
 All in `data/`; times are HJD, fluxes in units of 1e-15 erg/s/cm²/Å (bands, spectrum) or

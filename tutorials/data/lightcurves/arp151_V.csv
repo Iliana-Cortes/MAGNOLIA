@@ -1,5 +1,5 @@
-# Arp 151, LAMP 2008. V-band photometry of Walsh et al. (2009), converted to flux density; not corrected for Galactic
-# extinction. flux, error: 1e-15 erg/s/cm2/A; error: as published.
+# Arp 151, LAMP 2008. V-band photometry of Walsh et al. (2009), converted to flux density; corrected for Galactic
+# extinction, as published (the spectra are not). flux, error: 1e-15 erg/s/cm2/A; error: as published.
 # time: HJD
 time,flux,error
 2454506.9629,1.5190043023742406,0.0265820386375896

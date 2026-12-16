@@ -49,7 +49,37 @@ print(result)
 result.save("results/hbeta_V")
 ```
 
-See [`tutorials/`](tutorials/) for complete examples with the LAMP 2008 data of Arp 151.
+## Command line
+
+The same, without Python: describe the data and the fits in a YAML file and run it.
+
+```bash
+magnolia template config.yaml        # a commented example to edit
+magnolia check config.yaml           # what would be fitted: light curves, responses, nightly errors, grids
+magnolia run config.yaml             # the fits; results in the `output` folder of the file
+magnolia fit-spectrum mean.csv --redshift 0.0211 --flux-unit 1e-15 --instrumental-fwhm 12.5   # the spectral model only
+```
+
+```yaml
+spectral_model: spectral_fit/components.csv   # or `spectrum: {file: mean.csv, redshift: ...}`: fitted first
+filters: filters.csv                          # built-in names (V, SDSS g, ZTF r, ...) work as well
+line_windows: line_windows.csv
+lightcurves:
+  V:  {file: V.csv, filter: V}                        # time, flux, error
+  Hβ: {file: hbeta.csv, line: Hβ, errors: nightly}    # errors from the scatter between close epochs
+fits:
+  - [V, Hβ]                                           # driving, responding
+grid:
+  delays: {min: 0, max: 20, points: 100}              # observed frame, d
+output: results
+```
+
+Each fit gets a folder (`grid.csv`, `posterior.csv`, `fit.json`, plots, optionally the ICCF) and
+`summary.csv` lists all delays. Fits already done are skipped unless `--overwrite`. In Python:
+`magnolia.Config.load("config.yaml").run()`.
+
+See [`tutorials/`](tutorials/) for complete examples with the LAMP 2008 data of Arp 151
+(notebooks, and the same fits as configuration files in [`tutorials/configs/`](tutorials/configs/)).
 
 ## License
 
