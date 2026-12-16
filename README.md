@@ -87,3 +87,7 @@ MIT, see [LICENSE](LICENSE), except `src/magnolia/fitting/qsofit_host.py`, which
 [qsofitmore](https://github.com/rudolffu/qsofitmore) and is therefore distributed under the
 GPL-3.0 (see [licenses/GPL-3.0.txt](licenses/GPL-3.0.txt)). It is only used by the optional
 spectral fitting stage (`magnolia.fitting.fit_spectrum`); the likelihood does not depend on it.
+
+The built-in filter curves (`src/magnolia/data/filters.csv`) were exported from the
+[pyphot](https://github.com/mfouesneau/pyphot) filter library, MIT licence, copyright (c) 2016
+Morgan Fouesneau (see [licenses/pyphot-MIT.txt](licenses/pyphot-MIT.txt)).

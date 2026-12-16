@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use MAGNOLIA, please cite the paper (Cortés et al., in prep.) and this software."
+title: "MAGNOLIA: reverberation-mapping time delays from spectroscopic and photometric light curves with a Gaussian process"
+type: software
+authors:
+  - family-names: "Cortés"
+    given-names: "Iliana"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+version: "0.1.0"
+license: "MIT AND GPL-3.0-or-later"
+repository-code: "https://github.com/Iliana-Cortes/MAGNOLIA"
+# doi: "10.5281/zenodo.XXXXXXX"      # the Zenodo concept DOI, after the first release
