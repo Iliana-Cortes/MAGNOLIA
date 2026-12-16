@@ -50,3 +50,15 @@ def test_spectral_model_and_filters_round_trip(simple_model, tmp_path):
     filters = magnolia.read_filters(tmp_path / 'filters.csv')
     assert set(filters) == {'X', 'V'} and np.allclose(filters['X'].transmission, f.transmission)
     assert 'SDSS_g' in magnolia.available_filters()
+
+
+def test_drop_and_line_windows(tmp_path):
+    lc = magnolia.LightCurve(np.arange(10.0), np.arange(10.0) + 1, np.ones(10), line='Hβ')
+    kept = lc.drop([3.01, 7.0])
+    assert len(kept.time) == 8 and 3.0 not in kept.time and 7.0 not in kept.time
+    assert len(lc.drop([]).time) == 10
+
+    (tmp_path / 'w.csv').write_text('line,continuum1_min,continuum1_max,continuum2_min,continuum2_max,line_min,line_max\n'
+                                    'Hβ,4850,4890,5175,5250,4900,5040\n')
+    windows = magnolia.read_line_windows(tmp_path / 'w.csv')
+    assert windows['Hβ'].continuum == ((4850.0, 4890.0), (5175.0, 5250.0)) and windows['Hβ'].line == (4900.0, 5040.0)

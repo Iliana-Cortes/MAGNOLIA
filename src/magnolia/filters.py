@@ -59,7 +59,7 @@ class Filter:
 
 def read_filters(path):
     """{name: Filter} from a long-format transmission file (filter, wavelength, transmission)."""
-    table = pd.read_csv(path, comment='#')
+    table = pd.read_csv(path, comment='#', float_precision='round_trip')
     table.columns = [str(c).strip().lower() for c in table.columns]
     missing = {'filter', 'wavelength', 'transmission'} - set(table.columns)
     if missing:
@@ -136,3 +136,16 @@ class LineWindows:
         """Windows given in the rest frame, moved to the observed frame."""
         scale = 1 + redshift
         return cls([(a * scale, b * scale) for a, b in continuum], (line[0] * scale, line[1] * scale))
+
+
+def read_line_windows(path):
+    """
+    {line: LineWindows} from a CSV with columns line, continuum1_min,
+    continuum1_max, continuum2_min, continuum2_max, line_min, line_max
+    (observed-frame A).
+    """
+    table = pd.read_csv(path, comment='#', float_precision='round_trip')
+    return {row['line']: LineWindows([(row['continuum1_min'], row['continuum1_max']),
+                                      (row['continuum2_min'], row['continuum2_max'])],
+                                     (row['line_min'], row['line_max']))
+            for _, row in table.iterrows()}

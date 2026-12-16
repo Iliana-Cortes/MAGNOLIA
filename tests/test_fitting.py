@@ -66,3 +66,16 @@ def test_fit_spectrum_keeps_the_matplotlib_style():
     env = {**os.environ, 'PYTHONPATH': str(Path(magnolia.__file__).parents[1])}
     result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, env=env)
     assert result.returncode == 0, result.stderr[-500:]
+
+
+def test_read_spectrum_is_exact(tmp_path):
+    from magnolia.fitting import read_spectrum
+    rng = np.random.default_rng(0)
+    values = rng.uniform(0, 10, (50, 3))
+    values[:, 0] = np.sort(values[:, 0])
+    np.savetxt(tmp_path / 's.txt', values, fmt='%.17g')
+    with open(tmp_path / 's.csv', 'w') as f:
+        f.write('# comment\nwavelength,flux,error\n')
+        np.savetxt(f, values, fmt='%.17g', delimiter=',')
+    for name in ('s.txt', 's.csv'):
+        assert np.array_equal(np.column_stack(read_spectrum(tmp_path / name)), values)

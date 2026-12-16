@@ -1,6 +1,6 @@
 """Light curves: times, fluxes, errors, and how they were measured."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 import pandas as pd
@@ -89,12 +89,15 @@ class LightCurve:
     @classmethod
     def from_file(cls, path, time='time', flux='flux', error='error', **kwargs):
         """
-        Read a light curve from a CSV/whitespace table with time, flux and
-        (optionally) error columns - by name, or by position (0, 1, 2) for
-        files without a header. Other keywords go to LightCurve.
+        Read a light curve from a table with time, flux and (optionally)
+        error columns - by name, or by position (0, 1, 2) for files without a
+        header. Comma-separated for .csv files, whitespace otherwise; lines
+        starting with '#' are comments. Other keywords go to LightCurve.
         """
         positional = all(isinstance(c, int) for c in (time, flux)) and (error is None or isinstance(error, int))
-        table = pd.read_csv(path, comment='#', sep=None, engine='python', header=None if positional else 'infer')
+        separator = ',' if str(path).lower().endswith('.csv') else r'\s+'
+        table = pd.read_csv(path, comment='#', sep=separator, header=None if positional else 'infer',
+                            float_precision='round_trip')
         if not positional:
             table.columns = [str(c).strip() for c in table.columns]
         err = table[error].to_numpy() if error is not None and error in table else None
@@ -111,3 +114,11 @@ class LightCurve:
     def to_frame(self):
         return pd.DataFrame({'lightcurve': self.name, 'time': self.time, 'flux': self.flux,
                              'error': self.error if self.error is not None else np.nan})
+
+    def drop(self, times, tolerance=0.02):
+        """A copy without the epochs within tolerance [d] of any of times (e.g. rejected spectra)."""
+        times = np.atleast_1d(np.asarray(times, dtype=float))
+        keep = np.ones(len(self.time), dtype=bool) if times.size == 0 else \
+            np.abs(self.time[:, None] - times[None, :]).min(axis=1) > tolerance
+        return replace(self, time=self.time[keep], flux=self.flux[keep],
+                       error=None if self.error is None else self.error[keep])

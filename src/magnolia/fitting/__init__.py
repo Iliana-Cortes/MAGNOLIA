@@ -7,13 +7,14 @@ template) + Fe II + Gaussian emission lines. It keeps from that fit what
 the likelihood uses - the power law and the Gaussians, as a SpectralModel -
 and the whole decomposition, for checking the fit.
 
-    from magnolia.fitting import fit_spectrum, mean_spectrum
-    wave, flux, error = mean_spectrum(spectra)               # [(wave, flux, error), ...]
+    from magnolia.fitting import fit_spectrum, mean_spectrum, read_spectrum
+    wave, flux, error = mean_spectrum(spectra)               # [(wave, flux, error), ...], or read_spectrum(file)
     result = fit_spectrum(wave, flux, error, redshift=0.0211, flux_unit=1e-15, instrumental_fwhm=12.5)
     result.save('arp151_fit')                                 # components.csv, decomposition.csv, fit.png
     model = result.model                                      # -> magnolia.fit(model, ...)
 
-qsofitmore is an optional dependency (pip install "magnolia[fit]"), under
+qsofitmore is an optional dependency, not on PyPI (pip install "magnolia[fit]" and then
+pip install "qsofitmore @ git+https://github.com/rudolffu/qsofitmore.git@4c5f6e4"), under
 the GPL-3.0; so is the module that extends it (magnolia.fitting.qsofit_host).
 A spectral model fitted with any other code can be given to magnolia.fit
 directly as a component table (magnolia.SpectralModel).
@@ -44,6 +45,7 @@ import pandas as pd
 
 from ..spectrum import C_KMS, SpectralModel
 
+QSOFITMORE = 'qsofitmore @ git+https://github.com/rudolffu/qsofitmore.git@4c5f6e4'   # 1.2.2, tested
 QSOFIT_UNIT = 1e-17              # erg/s/cm2/A: the flux unit qsofitmore's templates and bounds assume
 
 LINE_COLUMNS = ['lambda', 'compname', 'minwav', 'maxwav', 'linename', 'ngauss', 'inisig', 'minsig',
@@ -83,6 +85,20 @@ def mean_spectrum(spectra):
         raise ValueError('the spectra are not on one wavelength grid - resample them first')
     stack = np.stack(spectra)
     return wavelength, stack[:, :, 1].mean(axis=0), np.sqrt(np.sum(stack[:, :, 2] ** 2, axis=0)) / len(stack)
+
+
+def read_spectrum(path, wavelength='wavelength', flux='flux', error='error'):
+    """
+    (wavelength, flux, error) from a table: CSV with a header (columns by
+    name), or a whitespace-separated file with three columns. Lines starting
+    with '#' are comments. Numbers are read exactly (round trip), so a fit of
+    the file repeats bit for bit.
+    """
+    if str(path).lower().endswith('.csv'):
+        table = pd.read_csv(path, comment='#', float_precision='round_trip')
+        return tuple(table[c].to_numpy(dtype=float) for c in (wavelength, flux, error))
+    table = pd.read_csv(path, comment='#', sep=r'\s+', header=None, float_precision='round_trip')
+    return tuple(table[k].to_numpy(dtype=float) for k in range(3))
 
 
 def line_list(narrow_sigma_A=None, narrow_tolerance=0.15):
@@ -171,9 +187,13 @@ def fit_spectrum(wavelength, flux, error, redshift, flux_unit=QSOFIT_UNIT, instr
     # qsofitmore sets its own matplotlib style (serif Times New Roman, large
     # fonts) when first imported; rc_context puts the user's settings back
     with matplotlib.rc_context():
-        from .qsofit_host import QSOFitHost, load_bc03_template
-        from qsofitmore import QSOFitNew
-        from qsofitmore.line_params_io import csv_to_fits
+        try:
+            from .qsofit_host import QSOFitHost, load_bc03_template
+            from qsofitmore import QSOFitNew
+            from qsofitmore.line_params_io import csv_to_fits
+        except ImportError as error:
+            raise ImportError(f'fit_spectrum needs qsofitmore ({error}); it is not on PyPI - install it with\n'
+                              f'    pip install "{QSOFITMORE}"') from error
 
     wavelength, flux, error = (np.asarray(a, dtype=float) for a in (wavelength, flux, error))
     if not (wavelength.shape == flux.shape == error.shape) or np.any(np.diff(wavelength) <= 0):

@@ -14,11 +14,11 @@ photometric light curves with a Gaussian process.
 __version__ = '0.1.0.dev0'
 
 from .filters import (Filter, LineWindows, available_filters, builtin_filter, read_filters,  # noqa: E402
-                      supergaussian_filter, write_filters)
+                      read_line_windows, supergaussian_filter, write_filters)
 from .lightcurve import LightCurve  # noqa: E402
 from .spectrum import SpectralModel  # noqa: E402
 from .estimate import FitResult, fit  # noqa: E402
 from . import grid, iccf, likelihood, noise, response  # noqa: E402
 
 __all__ = ['Filter', 'LineWindows', 'LightCurve', 'SpectralModel', 'FitResult', 'fit', 'read_filters',
-           'write_filters', 'supergaussian_filter', 'available_filters', 'builtin_filter', '__version__']
+           'write_filters', 'read_line_windows', 'supergaussian_filter', 'available_filters', 'builtin_filter', '__version__']

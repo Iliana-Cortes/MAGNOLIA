@@ -16,7 +16,8 @@ gives the posterior distribution of the time delay.
 ```bash
 pip install -e .            # from a clone of this repository
 pip install -e ".[plot]"    # with matplotlib, for the tutorials
-pip install -e ".[fit]"     # with qsofitmore, to fit the spectral model from a spectrum
+pip install -e ".[fit]"     # to fit the spectral model from a spectrum, plus qsofitmore (not on PyPI):
+pip install "qsofitmore @ git+https://github.com/rudolffu/qsofitmore.git@4c5f6e4"
 ```
 
 ## Quick start

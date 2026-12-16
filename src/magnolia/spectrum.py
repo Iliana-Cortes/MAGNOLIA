@@ -108,6 +108,12 @@ class SpectralModel:
             if np.any(np.diff(self.wavelength_obs) <= 0):
                 raise ValueError('wavelength_obs must be strictly increasing')
 
+    def __repr__(self):
+        variable = self.components['variable']
+        lines = ', '.join(dict.fromkeys(self.components.loc[variable, 'line']))
+        return (f'SpectralModel(z={self.redshift}, b={self.b:.4g}, gamma={self.gamma:.4f}, '
+                f'{len(self.components)} Gaussians, {int(variable.sum())} variable: {lines})')
+
     # ------------------------------------------------------------------ I/O
 
     @classmethod
@@ -121,7 +127,7 @@ class SpectralModel:
         """
         path = Path(path)
         header = _read_header(path)
-        table = pd.read_csv(path, comment='#')
+        table = pd.read_csv(path, comment='#', float_precision='round_trip')
         if redshift is None:
             if 'redshift' not in header:
                 raise ValueError(f'{path.name}: no "# redshift: ..." header line - pass redshift=')
