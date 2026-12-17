@@ -3,7 +3,7 @@ Quick-look figures (matplotlib, an optional dependency: pip install "magnolia[pl
 
     plot_spectral_model(model, filters, windows)   the model, the bands and the line windows
     plot_lightcurves(lightcurves)                  the light curves, one panel each
-    plot_posterior(result)                         P(delay), with its mode and 16-84% interval
+    plot_posterior(result)                         P(delay)
 
 Colours: the HITS palette (HITS full tones, TINTS[name][60/40/20] lighter shades).
 """
@@ -85,26 +85,15 @@ def plot_lightcurves(lightcurves, axes=None, errors=None):
     return axes
 
 
-def plot_posterior(result, ax=None, frame='rest', color=HITS['magenta'], label=None, interval=True):
-    """P(delay) of a FitResult, with its mode (dashed) and the 16-84% interval shaded under the curve."""
+def plot_posterior(result, ax=None, frame='rest', color=HITS['magenta'], label=None):
+    """P(delay) of a FitResult."""
     plt = _plt()
     if ax is None:
         _, ax = plt.subplots(figsize=(6, 3.5), layout='constrained')
     column = 'delay_rest' if frame == 'rest' else 'delay'
     delay, probability = result.posterior[column], result.posterior['probability']
-    summary = result.summary['rest' if frame == 'rest' else 'observed']
-    if interval:
-        x, y = np.asarray(delay, dtype=float), np.asarray(probability, dtype=float)
-        inside = (x > summary['p16']) & (x < summary['p84'])
-        edges = np.array([summary['p16'], summary['p84']])
-        x_fill = np.concatenate([edges[:1], x[inside], edges[1:]])
-        y_fill = np.interp(x_fill, x, y)
-        ax.fill_between(x_fill, y_fill, color=color, alpha=0.2, lw=0, zorder=3)
     ax.plot(delay, probability, color=color, lw=1.5, zorder=4,
-            label=label or f"{result.lightcurves[1].name}–{result.lightcurves[0].name}: "
-                           f"{summary['median']:.2f} +{summary['p84'] - summary['median']:.2f} "
-                           f"−{summary['median'] - summary['p16']:.2f} d")
-    ax.axvline(summary['mode'], color=color, ls='--', lw=1)
+            label=label or f"{result.lightcurves[1].name}–{result.lightcurves[0].name}")
     ax.set_xlabel(f"Delay ({'rest' if frame == 'rest' else 'observed'} frame, d)")
     ax.set_ylabel('P(delay)')
     ax.set_xlim(delay.min(), delay.max())
