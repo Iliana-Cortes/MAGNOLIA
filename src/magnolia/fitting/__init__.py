@@ -35,6 +35,8 @@ The variable components (those that respond to the continuum) are all the
 Gaussians of Hγ, Hβ, Hα, He II and He I, narrow ones included.
 """
 
+import contextlib
+import io
 import json
 import tempfile
 from dataclasses import dataclass, field
@@ -217,10 +219,11 @@ def fit_spectrum(wavelength, flux, error, redshift, flux_unit=QSOFIT_UNIT, instr
             common = dict(lam=wavelength, flux=flux * scale, err=error * scale, z=redshift, ra=0., dec=0.,
                           name=f'{name}_{label}', path=work)
             q = QSOFitHost(**common, host_template=host) if host is not None else QSOFitNew(**common)
-            q.Fit(name=f'{name}_{label}', deredden=False, wave_range=wave_range, wave_mask=mask,
-                  decomposition_host=False, include_iron=include_iron, poly=host is not None, BC=False,
-                  linefit=True, line_list_path=str(path), wave_scale='log', velocity_units='lnlambda', MC=False,
-                  save_result=False, plot_fig=False, save_fig=False)
+            with contextlib.redirect_stdout(io.StringIO()):         # qsofitmore prints its tied-line lists
+                q.Fit(name=f'{name}_{label}', deredden=False, wave_range=wave_range, wave_mask=mask,
+                      decomposition_host=False, include_iron=include_iron, poly=host is not None, BC=False,
+                      linefit=True, line_list_path=str(path), wave_scale='log', velocity_units='lnlambda',
+                      MC=False, save_result=False, plot_fig=False, save_fig=False)
             return q
 
         # 1. the [O III] 5007 width, from a fit of the Hβ region

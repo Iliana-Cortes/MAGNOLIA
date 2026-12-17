@@ -14,7 +14,13 @@ gives the posterior distribution of the time delay.
 ## Installation
 
 ```bash
-pip install -e .            # from a clone of this repository
+pip install "magnolia @ git+https://github.com/Iliana-Cortes/MAGNOLIA.git"
+```
+
+or, from a clone of this repository:
+
+```bash
+pip install -e .            # the package
 pip install -e ".[plot]"    # with matplotlib, for the tutorials
 pip install -e ".[fit]"     # to fit the spectral model from a spectrum, plus qsofitmore (not on PyPI):
 pip install "qsofitmore @ git+https://github.com/rudolffu/qsofitmore.git@4c5f6e4"
@@ -80,6 +86,11 @@ Each fit gets a folder (`grid.csv`, `posterior.csv`, `fit.json`, plots, optional
 
 See [`tutorials/`](tutorials/) for complete examples with the LAMP 2008 data of Arp 151
 (notebooks, and the same fits as configuration files in [`tutorials/configs/`](tutorials/configs/)).
+
+## Citing
+
+If you use MAGNOLIA, please cite the paper (Cortés et al., in prep.) and the software; GitHub's
+"Cite this repository" gives the reference from [CITATION.cff](CITATION.cff).
 
 ## License
 

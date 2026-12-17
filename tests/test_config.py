@@ -13,6 +13,8 @@ from magnolia.config import TEMPLATE, Config, ConfigError  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[1] / 'tutorials' / 'data'
 CONFIGS = Path(__file__).resolve().parents[1] / 'tutorials' / 'configs'
+if not DATA.is_dir():
+    pytest.skip('needs the tutorial data of a clone of the repository', allow_module_level=True)
 
 SMALL = f'''
 spectral_model: {DATA}/arp151_components.csv

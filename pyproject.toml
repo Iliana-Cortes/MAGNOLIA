@@ -26,6 +26,11 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Astronomy",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Iliana-Cortes/MAGNOLIA"
+Source = "https://github.com/Iliana-Cortes/MAGNOLIA"
+Issues = "https://github.com/Iliana-Cortes/MAGNOLIA/issues"
+
 [project.scripts]
 magnolia = "magnolia.cli:main"
 
