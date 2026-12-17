@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Cortés"
     given-names: "Iliana"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+    orcid: "https://orcid.org/0009-0005-6813-2776"
 version: "0.1.0"
 license: 
   - MIT 
