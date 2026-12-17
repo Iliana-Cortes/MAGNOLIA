@@ -3,8 +3,9 @@
   <img src="logo.png" alt="MAGNOLIA logo" width="300">
 </p>
 
-Reverberation-mapping time delays from spectroscopic and photometric light
-curves with a Gaussian process.
+## Measuring the lag in AGN Optical Light curves via Inference of the AD–BLR interplay
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25338968.svg)](https://doi.org/10.5281/zenodo.25338968)
 
 MAGNOLIA models every light curve, whether an emission line, a narrow continuum
 band or a broad photometric band, as a mix of one latent continuum curve and
