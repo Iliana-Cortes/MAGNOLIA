@@ -13,7 +13,7 @@ photometric light curves with a Gaussian process.
 Or from a YAML file: magnolia.Config.load('config.yaml').run(), or `magnolia run config.yaml`.
 """
 
-__version__ = '0.1.0.dev0'
+__version__ = '0.1.0'
 
 from .filters import (Filter, LineWindows, available_filters, builtin_filter, read_filters,  # noqa: E402
                       read_line_windows, supergaussian_filter, write_filters)

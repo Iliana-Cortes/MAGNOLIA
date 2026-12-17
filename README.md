@@ -12,7 +12,7 @@ its delayed copy. The mix is fixed by a model of a single spectrum: a power law
 plus Gaussian emission lines. From the light curves and that spectral model it
 gives the posterior distribution of the time delay.
 
-> Status: under development (0.1.0.dev0).
+> Status: under development (0.1.0).
 
 ## Installation
 
