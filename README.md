@@ -1,4 +1,7 @@
-# MAGNOLIA
+
+<p align="center">
+  <img src="logo.png" alt="MAGNOLIA logo" width="300">
+</p>
 
 Reverberation-mapping time delays from spectroscopic and photometric light
 curves with a Gaussian process.
