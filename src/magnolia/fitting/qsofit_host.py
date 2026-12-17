@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # This module subclasses qsofitmore (https://github.com/rudolffu/qsofitmore),
-# which is distributed under the GNU General Public License v3.0. Unlike the
-# rest of MAGNOLIA (MIT), this file is therefore distributed under the GPL-3.0:
-# see licenses/GPL-3.0.txt. It is only imported by magnolia.fitting.fit_spectrum,
+# which is distributed under the GNU General Public License v3.0. Like the rest
+# of MAGNOLIA, it is distributed under the GPL-3.0-or-later: see LICENSE. It is
+# only imported by magnolia.fitting.fit_spectrum,
 # with the optional dependency installed (pip install "magnolia[fit]").
 '''
 qsofitmore with a single-template host galaxy fitted as part of the

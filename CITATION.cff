@@ -7,8 +7,6 @@ authors:
     given-names: "Iliana"
     orcid: "https://orcid.org/0009-0005-6813-2776"
 version: "0.1.0"
-license: 
-  - MIT 
-  - GPL-3.0-or-later
+license: GPL-3.0-or-later
 repository-code: "https://github.com/Iliana-Cortes/MAGNOLIA"
 # doi: "10.5281/zenodo.XXXXXXX"      # the Zenodo concept DOI, after the first release

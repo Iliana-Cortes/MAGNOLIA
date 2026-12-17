@@ -7,8 +7,8 @@ name = "magnolia"
 dynamic = ["version"]
 description = "Reverberation-mapping time delays from spectroscopic and photometric light curves with a Gaussian process"
 readme = "README.md"
-license = "MIT AND GPL-3.0-or-later"
-license-files = ["LICENSE", "licenses/GPL-3.0.txt", "licenses/pyphot-MIT.txt"]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "licenses/pyphot-MIT.txt"]
 authors = [{ name = "Iliana Cortés" }]
 requires-python = ">=3.10"
 dependencies = [

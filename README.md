@@ -97,10 +97,11 @@ If you use MAGNOLIA, please cite the paper (Cortés et al., in prep.) and the so
 
 ## License
 
-MIT, see [LICENSE](LICENSE), except `src/magnolia/fitting/qsofit_host.py`, which extends
-[qsofitmore](https://github.com/rudolffu/qsofitmore) and is therefore distributed under the
-GPL-3.0 (see [licenses/GPL-3.0.txt](licenses/GPL-3.0.txt)). It is only used by the optional
-spectral fitting stage (`magnolia.fitting.fit_spectrum`); the likelihood does not depend on it.
+Copyright (c) 2026 Iliana Cortés.
+
+MAGNOLIA is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. See [LICENSE](LICENSE).
 
 The built-in filter curves (`src/magnolia/data/filters.csv`) were exported from the
 [pyphot](https://github.com/mfouesneau/pyphot) filter library, MIT licence, copyright (c) 2016
