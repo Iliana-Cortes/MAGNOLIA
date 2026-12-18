@@ -83,14 +83,6 @@ observed,NGC 6814,Halpha,line vs 5100,F5100,Halpha,,44,44,nightly,0.04505439234,
 observed,NGC 6814,Hbeta,M1/M3 vs M2,M2,M1,Hbeta,44,44,nightly,0.04638610787,0.04316111292,0.8880526628,44,31,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,observed/fits/NGC_6814/M1_vs_M2.csv
 observed,NGC 6814,Halpha,M1/M3 vs M2,M2,M3,Halpha,44,44,nightly,0.04638610787,0.04604785218,0.9857553397,44,31,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,observed/fits/NGC_6814/M3_vs_M2.csv
 recalibrated,MCG -06-30-15,Hbeta,line vs V,V,Hbeta,,55,34,published,,0.05145664214,,34,21,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/MCG-06-30-15/Hbeta_vs_V.csv
-recalibrated,MCG -06-30-15,Hbeta,line vs 5100,F5100,Hbeta,,34,34,nightly,0.08950289775,0.05145664214,-0.7808426799,34,21,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/MCG-06-30-15/Hbeta_vs_F5100.csv
-recalibrated,MCG -06-30-15,Hbeta,M1/M3 vs M2,M2,M1,Hbeta,34,34,nightly,0.08745536434,0.08822878017,0.964246975,34,21,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/MCG-06-30-15/M1_vs_M2.csv
 recalibrated,MCG -06-30-15,Halpha,line vs V,V,Halpha,,55,34,published,,0.04794767637,,34,21,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/MCG-06-30-15/Halpha_vs_V.csv
-recalibrated,MCG -06-30-15,Halpha,line vs 5100,F5100,Halpha,,34,34,nightly,0.08950289775,0.04794767637,-0.2583959141,34,21,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/MCG-06-30-15/Halpha_vs_F5100.csv
-recalibrated,MCG -06-30-15,Halpha,M1/M3 vs M2,M2,M3,Halpha,34,34,nightly,0.08745536434,0.07312052791,0.9740428696,34,21,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/MCG-06-30-15/M3_vs_M2.csv
 recalibrated,Mrk 290,Hbeta,line vs V,V,Hbeta,,50,43,published,,0.009551105391,,43,32,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/Mrk_290/Hbeta_vs_V.csv
-recalibrated,Mrk 290,Hbeta,line vs 5100,F5100,Hbeta,,43,43,nightly,0.01870791736,0.009551105391,-0.06261155936,43,32,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/Mrk_290/Hbeta_vs_F5100.csv
-recalibrated,Mrk 290,Hbeta,M1/M3 vs M2,M2,M1,Hbeta,43,43,nightly,0.02614358596,0.0107402709,0.4764205561,43,32,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/Mrk_290/M1_vs_M2.csv
 recalibrated,Mrk 202,Halpha,line vs V,V,Halpha,,58,43,published,,0.04654338564,,43,32,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/Mrk_202/Halpha_vs_V.csv
-recalibrated,Mrk 202,Halpha,line vs 5100,F5100,Halpha,,43,43,nightly,0.02833294837,0.04654338564,0.6748868784,43,32,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/Mrk_202/Halpha_vs_F5100.csv
-recalibrated,Mrk 202,Halpha,M1/M3 vs M2,M2,M3,Halpha,43,43,nightly,0.03442053473,0.0379854725,0.9731288482,43,32,0,20,100,1,100,100,0,20,0.1,1000,5,0.8,recalibrated/fits/Mrk_202/M3_vs_M2.csv

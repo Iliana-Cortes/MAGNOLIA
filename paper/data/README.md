@@ -12,7 +12,7 @@ All of them were measured on the LAMP 2008 spectra:
 - the spectral model (power law + Gaussians) that the fits use to know how much continuum and
   line emission each light curve contains.
 
-Every light curve comes with the errors the paper used. `fits/` holds, for each of the 90 GP fits of
+Every light curve comes with the errors the paper used. `fits/` holds, for each of the 82 GP fits of
 the paper, a file with exactly the two light curves of that fit and their errors. For the line-vs-V
 fits, that includes the published V photometry. The results of the fits are in `../results/`;
 `../reproduce_all.py` repeats every fit with MAGNOLIA, compares it with them and makes the figures
@@ -52,7 +52,7 @@ that its [O III] λ5007 flux equals that of the mean spectrum. Spectra with S/N(
 out. Here the line light curves (`Hbeta`, `Halpha`) are the flux of the line's Gaussians (broad +
 narrow) in a fit of each spectrum. That fit holds every shape to the fit of the mean spectrum and fits
 only the amplitudes. The paper fits MCG -06-30-15 (Hβ and Hα), Mrk 290 (Hβ) and Mrk 202 (Hα) from this
-set. For completeness the files also hold the lines integrated in windows as in the observed set
+set, against V only. For completeness the files also hold the lines integrated in windows as in the observed set
 (`Hbeta_window`, `Halpha_window`) and the light curves no fit uses (their errors: the nightly errors
 of each alone; listed in each file's header).
 
@@ -109,7 +109,7 @@ Mrk 1310, NGC 5548 and NGC 6814 the fits use every published V epoch.
 paper, exactly as fitted:
 
 - **Files per source:** `Hbeta_vs_V`, `Halpha_vs_V`, `Hbeta_vs_F5100`, `Halpha_vs_F5100`,
-  `M1_vs_M2` (Hβ) and `M3_vs_M2` (Hα).
+  `M1_vs_M2` (Hβ) and `M3_vs_M2` (Hα); recalibrated, the line-vs-V fits only.
 - **Columns:** `lightcurve`, `role` (driving / responding), `HJD`, `flux`, `error` (1σ).
 - **Header:** the correlation ρ of the two light curves' errors within a spectrum and the grids.
 
@@ -142,8 +142,8 @@ only the power law and the Gaussians, as in `_components.csv`.
 
 ## fits.csv
 
-One row per GP fit of the paper: 13 sources × 3 configurations × (Hβ, Hα) for the observed set, and
-12 recalibrated fits.
+One row per GP fit of the paper: 13 sources × 3 configurations × (Hβ, Hα) for the observed set (78), and
+the 4 recalibrated lines against V.
 
 | column | |
 |---|---|
@@ -179,7 +179,7 @@ spectral model, `filters.csv` and `line_windows.csv`, runs MAGNOLIA on the fit's
 with the settings of `fits.csv`, and compares both with `../results/`. Its function `load_fit` shows
 how the files fit together.
 
-All 90 fits were checked: the errors MAGNOLIA estimates from the fluxes equal the `error` column
+All 82 fits were checked: the errors MAGNOLIA estimates from the fluxes equal the `error` column
 (to ~1e-15); on random points of each grid the likelihood equals that of the paper's runs (to 1e-8);
 the ICCF equals the paper's.
 
