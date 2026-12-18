@@ -6,41 +6,40 @@ The light curves and spectra of every source, one block per source, two blocks s
                 the rms spectrum below; the Hβ / Hα windows and the 5100 Å band shaded
   lower right   Hβ and Hα: the mean spectrum minus the model continuum, the broad (solid) and narrow (dotted)
                 Gaussians and their sum
-Light curves exactly as the GP fitted them (as lightcurves.py). Versions:
-  original      the observed spectra; for the recalibrated lines (MCG -06-30-15 Hβ and Hα, Mrk 290 Hβ, Mrk 202
-                Hα) the modelled line flux of the recalibrated spectra below the measured one
-  recalibrated  the recalibrated spectra of those three sources, no V; the line column: each line integrated in
-                its window above its modelled flux (the one fitted)
-HITS palette. Arp 151 in a one-column figure of its own.
+Light curves exactly as the GP fitted them (data/observed/fits/: flux and the error of the fit): Hβ, Hα, V from
+the line-vs-V fits, 5100 Å from the Hβ-vs-5100 fit, M1 and M2 from the M1-vs-M2 fit, M3 from the M3-vs-M2 fit (a
+source fitted in one line: the other line's fits). For the recalibrated lines (MCG -06-30-15 Hβ and Hα, Mrk 290
+Hβ, Mrk 202 Hα) the modelled line flux of the recalibrated spectra (as fitted) below the measured one. Spectra:
+data/observed/spectra/ and spectral_models/<source>_model.csv. HITS palette; Arp 151 in a one-column figure of
+its own, the others four per page.
 
 Written (into MAGNOLIA_PAPER_FIGURES): spectrum_and_lightcurves_observed_nightly_mean_qsofit_arp151.pdf,
-_p1.pdf - _p3.pdf, spectrum_and_lightcurves_lick_recalibrated_0_20_p1.pdf
+_p1.pdf - _p3.pdf
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as style  # noqa: E402
-import spectra as spectra_figure  # noqa: E402
-import lightcurves as lightcurve_figure  # noqa: E402
 
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-VERSIONS = {
-    'original': {'calibration': 'observed', 'name': 'observed_nightly_mean_qsofit',
-                 'continuum_curves': ['B5100', 'V', 'B1', 'B2', 'B3'], 'line_curves': ['Hβ', 'Hα'],
-                 # the recalibrated lines: their modelled flux below the measured one
-                 'model_lines': {'MCG -06-30-15': ('Hβ', 'Hα'), 'Mrk 290': ('Hβ',), 'Mrk 202': ('Hα',)},
-                 'sources': None, 'standalone': ['Arp 151'], 'time_pad': 3, 'line_time_pad': 1, 'headroom': 0.45},
-    'recalibrated': {'calibration': 'recalibrated', 'name': 'lick_recalibrated_0_20',
-                     'continuum_curves': ['B5100', 'B1', 'B2', 'B3'],
-                     'line_curves': ['Hβ', 'Hβ_model', 'Hα', 'Hα_model'], 'model_lines': {},
-                     'sources': ['MCG -06-30-15', 'Mrk 290', 'Mrk 202'], 'standalone': [],
-                     'time_pad': 1, 'line_time_pad': 1, 'headroom': 0.45},
-}
+NAME = 'observed_nightly_mean_qsofit'
+CONTINUUM_CURVES = ['B5100', 'V', 'B1', 'B2', 'B3']
+LINE_CURVES = ['Hβ', 'Hα']
+# the recalibrated lines: their modelled flux below the measured one
+MODEL_LINES = {'MCG -06-30-15': ('Hβ', 'Hα'), 'Mrk 290': ('Hβ',), 'Mrk 202': ('Hα',)}
+STANDALONE = ['Arp 151']
+TIME_PAD = 3
+LINE_TIME_PAD = 1
+HEADROOM = 0.45
+# Where each light curve is read from: (configuration, line)
+SOURCE_FIT = {'Hβ': ('lines_vs_V', 'Hβ'), 'Hα': ('lines_vs_V', 'Hα'), 'V': ('lines_vs_V', 'Hβ'),
+              'B5100': ('lines_vs_B5100', 'Hβ'), 'B1': ('B1B3_vs_B2', 'Hβ'), 'B2': ('B1B3_vs_B2', 'Hβ'),
+              'B3': ('B1B3_vs_B2', 'Hα')}
 SOURCES_PER_PAGE = 4
 BLOCKS_PER_ROW = 2
 FIT_OWN_SCALE = True
@@ -66,27 +65,18 @@ MEAN_RMS_RATIO = (1.8, 1)
 MARGIN_TOP_IN = 0.04
 MARGIN_BOTTOM_IN = 0.04
 
-SCHEMES = {
-    'magnolia': {
-        'lightcurve': style.MAGNOLIA['deep_leaf'], 'data': spectra_figure.DATA_COLOR,
-        'windows': spectra_figure.LINE_COLORS,
-        'continuum': [(['power_law'], style.MAGNOLIA['gold'], '--'),
-                      (['host', 'fe_ii'], style.MAGNOLIA['tan'], '-')],
-        'broad': style.MAGNOLIA['rosewood'], 'narrow': style.MAGNOLIA['rosewood'], 'narrow_style': ':',
-        'total': style.MAGNOLIA['deep_leaf'], 'model': style.MAGNOLIA['rosewood'],
-        'continuum_window': style.MAGNOLIA['gold'],
-    },
-    'hits': {
-        'lightcurve': style.HITS['dark_blue'], 'data': spectra_figure.DATA_COLOR,
-        'windows': {'Hβ': style.TINTS['magenta'][40], 'Hα': style.TINTS['magenta'][40]},
-        'continuum': [(['power_law'], style.HITS['yellow'], '--'),
-                      (['host', 'fe_ii'], style.TINTS['yellow'][60], '-')],
-        'broad': style.HITS['green'], 'narrow': style.HITS['green'], 'narrow_style': ':',
-        'total': style.HITS['magenta'], 'model': style.HITS['cyan'],
-        'continuum_window': style.TINTS['yellow'][40],
-    },
+COLORS = {
+    'lightcurve': style.HITS['dark_blue'], 'data': '0.45',
+    'windows': {'Hβ': style.TINTS['magenta'][40], 'Hα': style.TINTS['magenta'][40]},
+    'continuum': [(['power_law'], style.HITS['yellow'], '--'), (['host', 'fe_ii'], style.TINTS['yellow'][60], '-')],
+    'broad': style.HITS['green'], 'narrow': style.HITS['green'], 'narrow_style': ':', 'total': style.HITS['magenta'],
+    'model': style.HITS['cyan'], 'continuum_window': style.TINTS['yellow'][40],
 }
-WINDOW_ALPHA = spectra_figure.WINDOW_ALPHA
+CONTINUUM_PARTS = COLORS['continuum']
+LIGHTCURVE_COLOR = COLORS['lightcurve']
+DATA_WIDTH = 0.6
+MODEL_WIDTH = 0.6
+WINDOW_ALPHA = 0.25
 MARKER_SIZE = 2.4
 ERROR_WIDTH = 0.5
 INSIDE_FRACTION = 0.18
@@ -101,23 +91,9 @@ AXIS_TITLE_BELOW_IN = 0.15
 WINDOW_NAMES = {'Hβ': r'H$\beta$', 'Hα': r'H$\alpha$', 'B5100': r'5100 $\mathrm{\AA}$'}
 WINDOW_LABEL_TOP = 0.92
 
-# Set by configure(): the version's settings and the colors
-VERSION = CALIBRATION = None
-COLORS = CONTINUUM_PARTS = LIGHTCURVE_COLOR = None
-CONTINUUM_CURVES = LINE_CURVES = None
-HEADROOM = 0.45
+# The line column's time axis, the window names (set in make())
 LINE_TIME_RANGE = None
 WINDOW_LABELS = False
-
-
-def configure(version, scheme='hits'):
-    global VERSION, CALIBRATION, COLORS, CONTINUUM_PARTS, LIGHTCURVE_COLOR, CONTINUUM_CURVES, LINE_CURVES, HEADROOM
-    VERSION, CALIBRATION = version, VERSIONS[version]['calibration']
-    COLORS = SCHEMES[scheme]
-    CONTINUUM_PARTS, LIGHTCURVE_COLOR = COLORS['continuum'], COLORS['lightcurve']
-    CONTINUUM_CURVES = VERSIONS[version]['continuum_curves']
-    LINE_CURVES = VERSIONS[version]['line_curves']
-    HEADROOM = VERSIONS[version]['headroom']
 
 
 # %% =========================================================
@@ -125,52 +101,42 @@ def configure(version, scheme='hits'):
 # ============================================================
 
 def load_lightcurves(source):
-    """{name: DataFrame(time, flux, sigma)} of one source, as fitted (as lightcurves.py)."""
+    """{name: DataFrame(time, flux, sigma)} of one source, as fitted; the line column's curves."""
     curves = {}
-    for name, (configuration, line) in lightcurve_figure.SOURCE_FIT.items():
+    for name, (configuration, line) in SOURCE_FIT.items():
         lines = [line] if name in style.LINES else [line, 'Hα' if line == 'Hβ' else 'Hβ']
-        lc = None
         for fit_line in lines:
-            row = style.fit(CALIBRATION, source, fit_line, configuration)
-            if row is not None:
-                table = style.fit_table(row)
-                if (table['lightcurve'] == style.PUBLIC[name]).any():
-                    lc = table[table['lightcurve'] == style.PUBLIC[name]]
-                    break
-        if lc is None and VERSION == 'recalibrated' and name not in style.LINES:
-            # a band neither line's fit used: its nightly error alone
-            table = style.lightcurves(CALIBRATION, source)
-            column = style.PUBLIC[name]
-            lc = pd.DataFrame({'HJD': table['HJD'], 'flux': table[column], 'error': table[f'{column}_error']})
-        if lc is None:
-            continue
-        scale = style.LINE_PLOT_SCALE if name in style.LINES else 1.0
-        curves[name] = pd.DataFrame({'time': lc['HJD'].to_numpy() - style.HJD_OFFSET,
-                                     'flux': lc['flux'].to_numpy() * scale, 'sigma': lc['error'].to_numpy() * scale})
-
-    # the recalibrated lines: <line>_model the modelled flux (the fitted one), <line> (recalibrated version) the
-    # flux integrated in the window
-    if VERSION == 'recalibrated':
-        wanted = {'Hβ': 'Hbeta_window', 'Hα': 'Halpha_window', 'Hβ_model': 'Hbeta', 'Hα_model': 'Halpha'}
-    else:
-        wanted = {f'{line}_model': style.PUBLIC[line] for line in VERSIONS[VERSION]['model_lines'].get(source, ())}
-    if wanted:
+            row = style.fit('observed', source, fit_line, configuration)
+            if row is None:
+                continue
+            table = style.fit_table(row)
+            lc = table[table['lightcurve'] == style.PUBLIC[name]]
+            if len(lc):
+                scale = style.LINE_PLOT_SCALE if name in style.LINES else 1.0
+                curves[name] = pd.DataFrame({'time': lc['HJD'].to_numpy() - style.HJD_OFFSET,
+                                             'flux': lc['flux'].to_numpy() * scale,
+                                             'sigma': lc['error'].to_numpy() * scale})
+                break
+    # the recalibrated lines: the modelled flux of the recalibrated spectra, as fitted
+    if source in MODEL_LINES:
         table = style.lightcurves('recalibrated', source)
-        for name, column in wanted.items():
-            curves[name] = pd.DataFrame({'time': table['HJD'].to_numpy() - style.HJD_OFFSET,
-                                         'flux': table[column].to_numpy() * style.LINE_PLOT_SCALE,
-                                         'sigma': table[f'{column}_error'].to_numpy() * style.LINE_PLOT_SCALE})
-    line_curves = list(dict.fromkeys(c for name in LINE_CURVES for c in (name, f'{name}_model')
-                                     if c in LINE_CURVES or (c in curves and VERSION == 'original')))
+        for line in MODEL_LINES[source]:
+            column = style.PUBLIC[line]
+            curves[f'{line}_model'] = pd.DataFrame({
+                'time': table['HJD'].to_numpy() - style.HJD_OFFSET,
+                'flux': table[column].to_numpy() * style.LINE_PLOT_SCALE,
+                'sigma': table[f'{column}_error'].to_numpy() * style.LINE_PLOT_SCALE})
+    line_curves = [c for line in LINE_CURVES for c in (line, f'{line}_model') if c == line or c in curves]
     return {'name': source, 'curves': curves, 'line_curves': line_curves}
 
 
 def load_spectra(source):
-    """Mean and rms, the model of the mean, the windows (none recalibrated), the 5100 Å band's extent."""
-    data = spectra_figure.source_data(source, CALIBRATION)
+    """Mean and rms, the model of the mean, the line windows, the 5100 Å band's extent."""
+    row = style.source_row(source)
     f = style.band_filter('B5100', source)
-    data['continuum_window'] = (float(f['min']), float(f['max'])) if f is not None else None
-    return data
+    return {'name': source, 'z': float(row['z']), **style.spectra('observed', source),
+            'model': style.spectral_model('observed', source), 'windows': style.line_windows(source),
+            'continuum_window': (float(f['min']), float(f['max'])) if f is not None else None}
 
 
 # %% =========================================================
@@ -216,10 +182,10 @@ def plot_mean(ax, data):
     """The mean spectrum, the windows, the power law and host + Fe II of its model."""
     model = data['model']
     shade_windows(ax, data)
-    ax.plot(data['wave'], data['mean'], color=COLORS['data'], linewidth=spectra_figure.DATA_WIDTH, zorder=2)
+    ax.plot(data['wave'], data['mean'], color=COLORS['data'], linewidth=DATA_WIDTH, zorder=2)
     for columns, color, linestyle in CONTINUUM_PARTS:
         ax.plot(model['wavelength_obs'], model[columns].sum(axis=1), color=color, linestyle=linestyle,
-                linewidth=spectra_figure.MODEL_WIDTH + 0.2, zorder=3)
+                linewidth=MODEL_WIDTH + 0.2, zorder=3)
     ax.set_ylim(0, (1.32 if WINDOW_LABELS else 1.12) * np.nanmax(data['mean']))
     if WINDOW_LABELS:
         windows = dict(data['windows'])
@@ -232,7 +198,7 @@ def plot_mean(ax, data):
 
 def plot_rms(ax, data):
     shade_windows(ax, data)
-    ax.plot(data['wave'], data['rms'], color=COLORS['data'], linewidth=spectra_figure.DATA_WIDTH)
+    ax.plot(data['wave'], data['rms'], color=COLORS['data'], linewidth=DATA_WIDTH)
     ax.set_ylim(0, 1.2 * np.nanmax(data['rms']))
 
 
@@ -245,14 +211,14 @@ def plot_line_fit(ax, data, line):
         low, high = (x * (1 + z) for x in ZOOM_REST[line])
     m = model[(model['wavelength_obs'] >= low) & (model['wavelength_obs'] <= high)]
     residual = m['flux'] - m['continuum']
-    ax.plot(m['wavelength_obs'], residual, color=COLORS['data'], linewidth=spectra_figure.DATA_WIDTH, zorder=2)
+    ax.plot(m['wavelength_obs'], residual, color=COLORS['data'], linewidth=DATA_WIDTH, zorder=2)
     for column in [c for c in model.columns if c.startswith('line_')]:
         if m[column].max() < 1e-3 * residual.max():
             continue
         broad = '_br' in column
         ax.plot(m['wavelength_obs'], m[column], color=COLORS['broad' if broad else 'narrow'],
-                linewidth=spectra_figure.MODEL_WIDTH, linestyle='-' if broad else COLORS['narrow_style'], zorder=3)
-    ax.plot(m['wavelength_obs'], m['lines'], color=COLORS['total'], linewidth=spectra_figure.MODEL_WIDTH, zorder=4)
+                linewidth=MODEL_WIDTH, linestyle='-' if broad else COLORS['narrow_style'], zorder=3)
+    ax.plot(m['wavelength_obs'], m['lines'], color=COLORS['total'], linewidth=MODEL_WIDTH, zorder=4)
     ax.axhline(0, color='0.7', linewidth=0.4, zorder=1)
     ax.set_xlim(low, high)
     top = residual.max()
@@ -379,40 +345,37 @@ def make_page(blocks, name, time_range, wave_range, W=style.TEXTWIDTH_IN, per_ro
     style.save(fig, name)
 
 
-def make(version, scheme='hits'):
+def make():
     global LINE_TIME_RANGE, WINDOW_LABELS
-    configure(version, scheme)
-    v = VERSIONS[version]
-    names = v['sources'] or [row['source'] for row in style.sources(CALIBRATION)]
+    names = [row['source'] for row in style.sources('observed')]
     spectra = [load_spectra(source) for source in names]
     lightcurves = [load_lightcurves(source) for source in names]
     times = pd.concat([lc['time'] for data in lightcurves for name, lc in data['curves'].items()
                        if name in CONTINUUM_CURVES + LINE_CURVES])
-    time_range = (times.min() - v['time_pad'], times.max() + v['time_pad'])
+    time_range = (times.min() - TIME_PAD, times.max() + TIME_PAD)
     # the line column over the spectra's nights only
     nights = pd.concat([lc['time'] for data in lightcurves for name, lc in data['curves'].items()
                         if name in data['line_curves']])
-    LINE_TIME_RANGE = (nights.min() - v['line_time_pad'], nights.max() + v['line_time_pad'])
+    LINE_TIME_RANGE = (nights.min() - LINE_TIME_PAD, nights.max() + LINE_TIME_PAD)
     wave_range = (max(s['wave'].min() for s in spectra), min(s['wave'].max() for s in spectra))
 
     blocks = []
     for spec, lcs in zip(spectra, lightcurves):
-        if spec['name'] not in v['standalone']:
+        if spec['name'] not in STANDALONE:
             blocks.append((spec, lcs))
             continue
         # one column wide, the line column over the source's own nights, the windows named
         shared_line_times = LINE_TIME_RANGE
         own = pd.concat([lcs['curves'][c]['time'] for c in lcs['line_curves'] if c in lcs['curves']])
-        LINE_TIME_RANGE = (own.min() - v['line_time_pad'], own.max() + v['line_time_pad'])
+        LINE_TIME_RANGE = (own.min() - LINE_TIME_PAD, own.max() + LINE_TIME_PAD)
         WINDOW_LABELS = True
-        make_page([(spec, lcs)], f"spectrum_and_lightcurves_{v['name']}_{spec['name'].replace(' ', '').lower()}",
+        make_page([(spec, lcs)], f"spectrum_and_lightcurves_{NAME}_{spec['name'].replace(' ', '').lower()}",
                   time_range, wave_range, W=style.COLUMNWIDTH_CM * style.CM, per_row=1)
         LINE_TIME_RANGE, WINDOW_LABELS = shared_line_times, False
     for page, start in enumerate(range(0, len(blocks), SOURCES_PER_PAGE), start=1):
-        make_page(blocks[start:start + SOURCES_PER_PAGE], f"spectrum_and_lightcurves_{v['name']}_p{page}",
+        make_page(blocks[start:start + SOURCES_PER_PAGE], f'spectrum_and_lightcurves_{NAME}_p{page}',
                   time_range, wave_range)
 
 
 if __name__ == '__main__':
-    for version in sys.argv[1:] or VERSIONS:
-        make(version)
+    make()

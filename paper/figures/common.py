@@ -28,7 +28,7 @@ OUTPUT = Path(os.environ.get('MAGNOLIA_PAPER_FIGURES', PAPER / 'output' / 'figur
 # PALETTES
 # ============================================================
 
-# The magnolia palette: fixed colors by name
+# The magnolia palette: matplotlib's default color cycle in the paper's scripts
 MAGNOLIA = {
     'blush': '#F2CFC7', 'gold': '#D4A62A', 'rose': '#DC8F82', 'tan': '#B39F7C', 'olive': '#8A944C',
     'rosewood': '#9A675B', 'deep_leaf': '#3F5A2E',
@@ -87,10 +87,6 @@ LINE_PLOT_SCALE = 1e-2
 HJD_OFFSET = 2454000
 WAVELENGTH_LABEL = r'Observed wavelength [$\mathrm{\AA}$]'
 
-LIGHTCURVE_COLORS = {
-    'Hβ': MAGNOLIA['olive'], 'Hα': MAGNOLIA['rosewood'], 'V': MAGNOLIA['gold'], 'B5100': MAGNOLIA['tan'],
-    'B1': MAGNOLIA['rosewood'], 'B2': MAGNOLIA['gold'], 'B3': MAGNOLIA['olive'],
-}
 BAND_LABELS = {'B': r'$B$', 'V': r'$V$', 'B1': r'$M1$', 'B2': r'$M2$', 'B3': r'$M3$'}
 LIGHTCURVE_LABELS = {'Hβ': r'H$\beta$', 'Hα': r'H$\alpha$', 'B5100': r'5100 $\mathrm{\AA}$',
                      'Hβ_model': r'H$\beta$ model', 'Hα_model': r'H$\alpha$ model', **BAND_LABELS}
@@ -115,11 +111,6 @@ def add_tick_marks(ax, y_side='left', labelsize=None, length=3, minor=False, dir
         ax.minorticks_on()
         ax.tick_params(which='minor', bottom=True, top=all_sides, left=all_sides or y_side == 'left',
                        right=all_sides or y_side == 'right', direction=direction, length=length * 0.5, width=0.6)
-
-
-def paper_ticks(ax):
-    """Inward ticks on all four sides, minor ticks, TICK_FONTSIZE numbers."""
-    add_tick_marks(ax, 'left', labelsize=TICK_FONTSIZE, length=2.5, minor=True, direction='in', all_sides=True)
 
 
 def save(fig, name, dpi=120):

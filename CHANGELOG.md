@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.1
+
+Adds a folder that reproduces the paper. The package code is the same as in 0.1.0, so delays computed
+with 0.1.0 do not change.
+
+- **`paper/`** reproduces the time delays and figures of Cortés et al. (in prep.):
+  - the data of the 82 fits of the 13 LAMP 2008 sources: light curves with the errors used in the paper,
+    filter curves, line windows, mean and rms spectra, spectral models;
+  - the paper's results as text files: the delay posterior and ICCF of every fit, and `summary.csv`;
+  - `reproduce_all.py`, which reruns every fit, compares it with the paper and makes the figures
+    (`--figures-only`: the figures from the stored results, about a minute; the full run: about
+    1.5-2 hours on 16 cores). See `paper/README.md`.
+- **Tutorials.** Notebooks 02 and 03 and their configuration files use all 43 Arp 151 spectra, as the
+  paper does; they used to leave out two outlier nights. `DROP_OUTLIERS = True` shows what leaving them
+  out changes.
+- **Citation.** The README and `CITATION.cff` give the Zenodo DOI.
+
 ## 0.1.0 (first release)
 
 MAGNOLIA estimates reverberation-mapping time delays with a Gaussian process. It works

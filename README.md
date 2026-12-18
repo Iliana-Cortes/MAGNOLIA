@@ -13,7 +13,7 @@ its delayed copy. The mix is fixed by a model of a single spectrum: a power law
 plus Gaussian emission lines. From the light curves and that spectral model it
 gives the posterior distribution of the time delay.
 
-> Status: under development (0.1.0).
+> Status: under development (0.1.1).
 
 ## Installation
 
@@ -93,7 +93,7 @@ See [`tutorials/`](tutorials/) for complete examples with the LAMP 2008 data of 
 
 ## Reproducing the paper
 
-[`paper/`](paper/) holds the data and results of every fit of the paper (13 sources, 90 fits) and
+[`paper/`](paper/) holds the data and results of every fit of the paper (13 sources, 82 fits) and
 `reproduce_all.py`, which runs them all, compares them with the paper's results and makes the figures.
 See [`paper/README.md`](paper/README.md).
 

@@ -1,7 +1,7 @@
 # Reproducing the paper
 
 This folder reproduces the time delays and figures of the MAGNOLIA LAMP 2008 paper (Cortés et al., in prep.):
-90 Gaussian-process fits of 13 AGN and their ICCFs. It holds the data of every fit, the paper's results, and one
+82 Gaussian-process fits of 13 AGN and their ICCFs. It holds the data of every fit, the paper's results, and one
 script that runs MAGNOLIA on all of them, compares the results with the paper's and makes the figures.
 
 ## Install
@@ -17,7 +17,7 @@ cd paper
 
 ```
 python reproduce_all.py                    # every fit, the comparison with the paper, the figures
-python reproduce_all.py --figures-only     # the figures from the paper's results (results/), ~1 min
+python reproduce_all.py --figures-only     # the figures from the paper's results (results/), ~20 s
 python reproduce_all.py --only "Arp 151"   # the six fits of one source (or one fit: a data/.../fits/ file)
 python reproduce_all.py --quick            # coarse grids: checks that everything runs, in a few minutes
 ```
@@ -60,21 +60,17 @@ results/                the paper's results
                           probability (per grid point, summing to 1)
   <calibration>/<source>/<responding>_vs_<driving>_iccf.csv
                           the ICCF: lag_obs, lag_rest, r
-figures/                one script per figure type (run by reproduce_all.py); common.py: paths, style, readers
+figures/                time_delays.py, overview.py: the figures (run by reproduce_all.py); common.py: paths,
+                        style, readers
 ```
 
 The figures, in `output/figures/`:
 
 | file | |
 |---|---|
-| `time_delay_observed_nightly_mean_qsofit_arp151.pdf`, `_p1`–`_p3` | GP posteriors and ICCFs, every source |
-| `time_delay_lines_lick_recalibrated_0_20.pdf`, `_configurations.pdf` | the same, recalibrated lines |
-| `spectrum_and_lightcurves_observed_nightly_mean_qsofit_arp151.pdf`, `_p1`–`_p3` | light curves and spectra, every source |
-| `spectrum_and_lightcurves_lick_recalibrated_0_20_p1.pdf` | the same, recalibrated spectra |
-| `lightcurves_observed_nightly_mean_qsofit_p1`–`_p3.pdf`, `lightcurves_lick_recalibrated_0_20_p1.pdf` | the light curves |
-| `spectra_observed.pdf` | mean and rms spectra, passbands |
-| `recalibrated_lines_lick_recalibrated_0_20.pdf` | the recalibrated lines |
-| `arp151_mean_spectrum_passbands.pdf` | Arp 151 and the passbands |
+| `spectrum_and_lightcurves_observed_nightly_mean_qsofit_arp151.pdf`, `_p1`–`_p3` | light curves, mean and rms spectra and line fits of every source |
+| `time_delay_observed_nightly_mean_qsofit_arp151.pdf`, `_p1`–`_p3` | GP delay posteriors and ICCFs of every source and configuration |
+| `time_delay_lines_lick_recalibrated_0_20.pdf` | the same for the recalibrated lines, against V |
 
 To use the results without running anything, read `results/summary.csv` and the posterior files directly; for
 example, `figures/time_delays.py` plots them.

@@ -2,7 +2,7 @@
 Reproduce the results and figures of the MAGNOLIA LAMP 2008 paper (Cortés et al., in prep.).
 
     python reproduce_all.py                    every fit (GP + ICCF), compared with the paper, then the figures
-    python reproduce_all.py --figures-only     the figures from the precomputed results (results/), ~1 min
+    python reproduce_all.py --figures-only     the figures from the precomputed results (results/), ~20 s
     python reproduce_all.py --only "Arp 151"   the fits of one source (a name, or a data/.../fits/ file)
     python reproduce_all.py --quick            coarse grids: a test that everything runs (minutes), not the result
 
@@ -34,8 +34,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / 'data'
 RESULTS = HERE / 'results'
 LINES = {'Hbeta': 'Hβ', 'Halpha': 'Hα'}
-FIGURES = ['time_delays.py', 'lightcurves.py', 'overview.py', 'spectra.py', 'recalibrated_lines.py',
-           'passbands.py']
+FIGURES = ['time_delays.py', 'overview.py']
 # A difference above these is reported (posterior: per grid point; summaries: days)
 TOLERANCE_PROBABILITY = 1e-6
 TOLERANCE_DAYS = 1e-3

@@ -33,7 +33,7 @@ recalibrated/         MCG -06-30-15, Mrk 290, Mrk 202, from [O III]-recalibrated
   fits/<source>/<responding>_vs_<driving>.csv     the data of one fit, as fitted
   spectra/<source>_mean.csv, <source>_rms.csv
   spectral_models/<source>_components.csv         the model the GP uses (MAGNOLIA format)
-  spectral_models/<source>_model.csv              every part of the fit of the mean spectrum (figures)
+  spectral_models/<source>_model.csv              every part of the fit of the mean spectrum
 ```
 
 All files are CSV; lines starting with `#` are comments (units, provenance). File names use the
@@ -52,9 +52,9 @@ that its [O III] λ5007 flux equals that of the mean spectrum. Spectra with S/N(
 out. Here the line light curves (`Hbeta`, `Halpha`) are the flux of the line's Gaussians (broad +
 narrow) in a fit of each spectrum. That fit holds every shape to the fit of the mean spectrum and fits
 only the amplitudes. The paper fits MCG -06-30-15 (Hβ and Hα), Mrk 290 (Hβ) and Mrk 202 (Hα) from this
-set. The files also hold what the figures show besides: the lines integrated in windows as in the
-observed set (`Hbeta_window`, `Halpha_window`) and the light curves no fit uses (their errors: the
-nightly errors of each alone; listed in each file's header).
+set. For completeness the files also hold the lines integrated in windows as in the observed set
+(`Hbeta_window`, `Halpha_window`) and the light curves no fit uses (their errors: the nightly errors
+of each alone; listed in each file's header).
 
 ## Light curves
 
@@ -137,7 +137,7 @@ The fits leave out components broader than 9000 km s⁻¹ (MAGNOLIA's default).
 
 `spectral_models/<source>_model.csv` is the whole fit of the mean spectrum on its wavelength grid
 (observed frame): the mean spectrum (`flux`), power law, host, Fe II, their sum (`continuum`), each
-Gaussian (`line_<name>`), their sum (`lines`) and the total (`model`). The figures use it; the GP uses
+Gaussian (`line_<name>`), their sum (`lines`) and the total (`model`). The overview figures use it; the GP uses
 only the power law and the Gaussians, as in `_components.csv`.
 
 ## fits.csv

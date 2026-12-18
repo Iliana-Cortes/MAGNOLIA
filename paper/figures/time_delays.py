@@ -12,7 +12,6 @@ Rest frame. Mrk 766 Hβ (fitted 0-30 d) is shown to 20 d observed, renormalised 
 Written (into MAGNOLIA_PAPER_FIGURES):
   time_delay_observed_nightly_mean_qsofit_arp151.pdf, _p1.pdf - _p3.pdf   every source, observed spectra
   time_delay_lines_lick_recalibrated_0_20.pdf                             the recalibrated lines, vs V
-  time_delay_lines_lick_recalibrated_0_20_configurations.pdf              the same, every configuration
 """
 import sys
 from pathlib import Path
@@ -39,8 +38,6 @@ VERSIONS = {
                                       ('Mrk 290', 'Hβ'), ('Mrk 202', 'Hα')],
                      'configurations': ['lines_vs_V']},
 }
-VERSIONS['recalibrated_all'] = {**VERSIONS['recalibrated'], 'name': 'lick_recalibrated_0_20_configurations',
-                                'configurations': CONFIGURATIONS}
 
 # 'original': these sources a figure each, the others PAGE_SPLIT per page
 STANDALONE = ['Arp 151']
