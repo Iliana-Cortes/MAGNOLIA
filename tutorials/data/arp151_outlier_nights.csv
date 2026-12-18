@@ -1,5 +1,5 @@
 # Arp 151 spectra flagged as outliers (whole-spectrum calibration jumps; Cortés et al., in prep.).
-# The paper leaves them out of the 5100 A and M1-M3 fits. time: HJD
+# The paper keeps them (all 43 spectra); a `drop` example only. time: HJD
 spectrum,time
 arp151.0506,2454593.764
 arp151.0511,2454598.801

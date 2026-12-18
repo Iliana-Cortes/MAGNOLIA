@@ -60,7 +60,7 @@ def test_tutorial_configs_read(name):
     if name == '01_lines_vs_V':
         assert epochs == {'V': 78, 'Hβ': 43, 'Hα': 43}
     else:
-        assert set(epochs.values()) == {41}                      # the two outlier spectra dropped
+        assert set(epochs.values()) == {43}                      # all 43 spectra, as in the paper
 
 
 def test_run_matches_fit(tmp_path):

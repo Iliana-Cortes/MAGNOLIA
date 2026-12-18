@@ -91,6 +91,12 @@ Each fit gets a folder (`grid.csv`, `posterior.csv`, `fit.json`, plots, optional
 See [`tutorials/`](tutorials/) for complete examples with the LAMP 2008 data of Arp 151
 (notebooks, and the same fits as configuration files in [`tutorials/configs/`](tutorials/configs/)).
 
+## Reproducing the paper
+
+[`paper/`](paper/) holds the data and results of every fit of the paper (13 sources, 90 fits) and
+`reproduce_all.py`, which runs them all, compares them with the paper's results and makes the figures.
+See [`paper/README.md`](paper/README.md).
+
 ## Citing
 
 If you use MAGNOLIA, please cite the paper (Cortés et al., in prep.) and the software; GitHub's

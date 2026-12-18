@@ -1,0 +1,29 @@
+# Windows of the observed line light curves, observed frame, A: a straight continuum through the mean flux
+# of the two continuum windows is subtracted and the rest integrated between line_min and line_max.
+source,line,continuum1_min,continuum1_max,continuum2_min,continuum2_max,line_min,line_max,reference
+Mrk 142,Hbeta,4960,5000,5300,5350,5045,5125,Bentz et al. 2009
+SBS 1116+583A,Hbeta,4875,4925,5200,5250,4925,5055,Bentz et al. 2009
+Arp 151,Hbeta,4850,4890,5175,5250,4900,5040,Bentz et al. 2009
+Mrk 1310,Hbeta,4850,4900,5150,5200,4900,5010,Bentz et al. 2009
+Mrk 202,Hbeta,4875,4925,5150,5200,4925,5025,Bentz et al. 2009
+Mrk 766,Hbeta,4820,4860,5150,5200,4860,4975,Bentz et al. 2009
+NGC 4748,Hbeta,4600,4650,5150,5200,4850,5000,Bentz et al. 2009
+IC 4218,Hbeta,4800,4850,5150,5200,4850,5030,Bentz et al. 2009
+MCG -06-30-15,Hbeta,4750,4800,5150,5200,4850,4940,Bentz et al. 2009
+NGC 5548,Hbeta,4725,4775,5150,5200,4775,5150,Bentz et al. 2009
+Mrk 290,Hbeta,4850,4900,5200,5250,4900,5085,Bentz et al. 2009
+Mrk 871,Hbeta,4900,4940,5250,5300,4940,5100,Bentz et al. 2009
+NGC 6814,Hbeta,4540,4590,5100,5150,4800,4970,Bentz et al. 2009
+Mrk 142,Halpha,6700,6750,6950,7000,6750,6950,Bentz et al. 2010
+SBS 1116+583A,Halpha,6600,6650,6950,7000,6650,6850,Bentz et al. 2010
+Arp 151,Halpha,6525,6575,6900,6950,6575,6825,Bentz et al. 2010
+Mrk 1310,Halpha,6525,6575,6775,6825,6600,6775,Bentz et al. 2010
+Mrk 202,Halpha,6580,6630,6800,6850,6630,6800,Bentz et al. 2010
+Mrk 766,Halpha,6500,6550,6850,6900,6575,6750,Bentz et al. 2010
+NGC 4748,Halpha,6500,6550,6900,6950,6550,6750,Bentz et al. 2010
+NGC 5548,Halpha,6300,6350,6960,7010,6450,6900,Bentz et al. 2010
+NGC 6814,Halpha,6350,6400,6850,6900,6450,6740,Bentz et al. 2010
+IC 4218,Halpha,6523,6573,6895,6945,6580,6803,this paper
+MCG -06-30-15,Halpha,6466,6516,6699,6744,6523,6699,this paper
+Mrk 290,Halpha,6589,6636,6966,7008,6640,6888,this paper
+Mrk 871,Halpha,6609,6655,6991,7037,6659,6909,this paper

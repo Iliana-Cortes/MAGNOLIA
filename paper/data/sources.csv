@@ -1,0 +1,17 @@
+calibration,source,file,z,RA_J2000,Dec_J2000,alternate_name,n_spectra,HJD_first,HJD_last,columns
+observed,Mrk 142,Mrk_142,0.04459,10 25 31.3,51 40 35,PG 1022+519,50,2454550.65994,2454617.69656,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,SBS 1116+583A,SBS_1116+583A,0.02787,11 18 57.7,58 03 24,Z 291-51,50,2454550.69253,2454618.78209,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,Arp 151,Arp_151,0.02069,11 25 36.2,54 22 57,Mrk 40,43,2454550.71804,2454607.73005,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,Mrk 1310,Mrk_1310,0.01946029,12 01 14.3,-03 40 41,,45,2454550.77262,2454618.76417,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,Mrk 202,Mrk_202,0.02311,12 17 55.0,58 39 35,,45,2454550.74338,2454617.88263,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,Mrk 766,Mrk_766,0.01292423,12 18 26.5,29 48 46,NGC 4253,48,2454550.80136,2454617.85939,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,NGC 4748,NGC_4748,0.01414041,12 52 12.4,-13 24 53,,45,2454550.81733,2454618.7451,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,IC 4218,IC_4218,0.0193,13 17 03.4,-02 15 41,,39,2454550.9372,2454617.8407,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,MCG -06-30-15,MCG-06-30-15,0.00705902,13 35 53.8,-34 17 44,ESO 383-G035,41,2454550.9007,2454615.7294,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,NGC 5548,NGC_5548,0.01668582,14 17 59.5,25 08 12,,49,2454550.86778,2454618.87341,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error_with_Hbeta F5100_error_with_Halpha M1 M1_error M2 M2_error_with_M1 M2_error_with_M3 M3 M3_error
+observed,Mrk 290,Mrk_290,0.03040355,15 35 52.3,57 54 09,PG 1534+580,48,2454550.9734,2454618.9068,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error_with_Hbeta F5100_error_with_Halpha M1 M1_error M2 M2_error M3 M3_error
+observed,Mrk 871,Mrk_871,0.0334,16 08 36.4,12 19 51,IC 1198,44,2454551.0023,2454618.9607,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+observed,NGC 6814,NGC_6814,0.00579177,19 42 40.6,-10 19 25,,44,2454551.01798,2454618.98851,Hbeta Hbeta_error Halpha Halpha_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+recalibrated,MCG -06-30-15,MCG-06-30-15,0.00705902,13 35 53.8,-34 17 44,ESO 383-G035,34,2454550.9007,2454615.7294,Hbeta Hbeta_error Halpha Halpha_error Hbeta_window Hbeta_window_error Halpha_window Halpha_window_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+recalibrated,Mrk 290,Mrk_290,0.03040355,15 35 52.3,57 54 09,PG 1534+580,43,2454550.9734,2454618.9068,Hbeta Hbeta_error Halpha Halpha_error Hbeta_window Hbeta_window_error Halpha_window Halpha_window_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error
+recalibrated,Mrk 202,Mrk_202,0.02311,12 17 55.0,58 39 35,,43,2454550.74338,2454617.88263,Hbeta Hbeta_error Halpha Halpha_error Hbeta_window Hbeta_window_error Halpha_window Halpha_window_error F5100 F5100_error M1 M1_error M2 M2_error M3 M3_error

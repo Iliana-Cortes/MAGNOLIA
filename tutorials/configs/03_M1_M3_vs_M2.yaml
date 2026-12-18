@@ -1,7 +1,7 @@
 # Arp 151: the synthetic bands M1 (with Hβ) and M3 (with Hα) against M2 (tutorial 03).
 #   magnolia run 03_M1_M3_vs_M2.yaml
 # Bands only: `reference_line` names the line whose response the fitted amplitude w
-# is scaled to. Nightly errors estimated together; the two outlier spectra left out.
+# is scaled to. Nightly errors estimated together. All 43 spectra, as in the paper.
 
 spectral_model: ../data/arp151_components.csv
 filters: ../data/arp151_filters.csv
@@ -11,17 +11,14 @@ lightcurves:
     file: ../data/lightcurves/arp151_M1.csv
     filter: M1
     errors: nightly
-    drop: ../data/arp151_outlier_nights.csv
   M2:
     file: ../data/lightcurves/arp151_M2.csv
     filter: M2
     errors: nightly
-    drop: ../data/arp151_outlier_nights.csv
   M3:
     file: ../data/lightcurves/arp151_M3.csv
     filter: M3
     errors: nightly
-    drop: ../data/arp151_outlier_nights.csv
 
 fits:
   - {driving: M2, responding: M1, reference_line: Hβ}

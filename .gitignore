@@ -8,4 +8,7 @@ venv/
 .pytest_cache/
 .ipynb_checkpoints/
 results/
+# the paper's precomputed results are part of the repository; reproduce_all.py writes to paper/output/
+!paper/results/
+paper/output/
 .DS_Store

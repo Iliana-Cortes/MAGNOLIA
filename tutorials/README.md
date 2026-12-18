@@ -39,7 +39,7 @@ All in `data/`; times are HJD, fluxes in units of 1e-15 erg/s/cm²/Å (bands, sp
 | `arp151_components.csv` | The spectral model of that spectrum (notebook 00): power law and Gaussians, with the variable ones flagged. |
 | `arp151_filters.csv` | Transmission curves: Johnson V; M1, M2, M3 and the 5100 Å band (synthetic photometry on the spectra). |
 | `arp151_line_windows.csv` | Continuum windows and integration limits of the Hβ and Hα measurement (Bentz et al. 2009). |
-| `arp151_outlier_nights.csv` | Two spectra with calibration jumps (2008 May 6 and 11). |
+| `arp151_outlier_nights.csv` | Two spectra with calibration jumps (2008 May 6 and 11). The paper keeps them; the notebooks can leave them out (`DROP_OUTLIERS`). |
 | `lightcurves/arp151_V.csv` | V photometry of Walsh et al. (2009), with its published errors. |
 | `lightcurves/arp151_Hbeta.csv`, `_Halpha.csv` | Hβ and Hα measured on each of the 43 spectra with those windows. |
 | `lightcurves/arp151_5100A.csv`, `_M1.csv`, `_M2.csv`, `_M3.csv` | Synthetic photometry on each spectrum through the filters above. |

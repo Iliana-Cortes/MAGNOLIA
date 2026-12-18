@@ -1,0 +1,20 @@
+# Filters of the synthetic bands, observed frame, A: T = exp(-ln2 |2 (lambda - center) / fwhm|^8), set
+# to zero where below 1e-4 (magnolia.supergaussian_filter(name, center, fwhm)). F5100: rest-frame
+# 5100 A, FWHM 60 A, at the redshift of each source. min, max: where the transmission reaches zero.
+filter,source,center,fwhm,min,max
+M1,all,4800.0,800.0,4317.0,5085.0
+M2,all,5784.0,1102.0,5233.0,6335.0
+M3,all,6400.0,1100.0,5990.0,7053.0
+F5100,Mrk 142,5327.41,62.68,5284.11,5370.71
+F5100,SBS 1116+583A,5242.14,61.67,5199.53,5284.74
+F5100,Arp 151,5205.52,61.24,5163.21,5247.83
+F5100,Mrk 1310,5199.25,61.17,5156.99,5241.51
+F5100,Mrk 202,5217.86,61.39,5175.45,5260.27
+F5100,Mrk 766,5165.91,60.78,5123.93,5207.9
+F5100,NGC 4748,5172.12,60.85,5130.08,5214.15
+F5100,IC 4218,5198.43,61.16,5156.18,5240.68
+F5100,MCG -06-30-15,5136.0,60.42,5094.26,5177.75
+F5100,NGC 5548,5185.1,61.0,5142.95,5227.24
+F5100,Mrk 290,5255.06,61.82,5212.35,5297.77
+F5100,Mrk 871,5270.34,62.0,5227.5,5313.18
+F5100,NGC 6814,5129.54,60.35,5087.85,5171.23

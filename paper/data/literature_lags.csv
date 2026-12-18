@@ -1,0 +1,22 @@
+# Published lags shown in the delay figures, rest frame, d (lower, upper: the interval). observed: LAMP 2008
+# (Bentz et al.), the ICCF centroid against V; recalibrated: Hu et al. (2016).
+source,line,calibration,method,tau_rest,lower_rest,upper_rest,reference
+Mrk 142,Hbeta,observed,ICCF centroid vs V,2.76,1.8,3.72,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2009)
+Mrk 142,Halpha,observed,ICCF centroid vs V,2.52,1.54,3.7,Bentz et al. 2010 ApJ 716 993
+SBS 1116+583A,Hbeta,observed,ICCF centroid vs V,2.18,1.58,2.81,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2009)
+SBS 1116+583A,Halpha,observed,ICCF centroid vs V,3.25,2.42,3.9,Bentz et al. 2010 ApJ 716 993
+Arp 151,Hbeta,observed,ICCF centroid vs V,3.45,2.74,4.25,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2008)
+Arp 151,Halpha,observed,ICCF centroid vs V,7.34,6.48,8.41,Bentz et al. 2010 ApJ 716 993
+Mrk 1310,Hbeta,observed,ICCF centroid vs V,3.6,3.11,4.05,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2009)
+Mrk 1310,Halpha,observed,ICCF centroid vs V,4.39,3.78,5.03,Bentz et al. 2010 ApJ 716 993
+Mrk 202,Hbeta,observed,ICCF centroid vs V,3.05,1.95,3.94,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2009)
+Mrk 202,Halpha,observed,ICCF centroid vs V,14.22,3.96,21.88,Bentz et al. 2010 ApJ 716 993
+Mrk 766,Hbeta,observed,ICCF centroid vs V,6.78,4.97,7.98,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2009)
+Mrk 766,Halpha,observed,ICCF centroid vs V,24.8,23.94,26.28,Bentz et al. 2010 ApJ 716 993
+NGC 4748,Hbeta,observed,ICCF centroid vs V,6.3,4.86,8.12,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2009)
+NGC 4748,Halpha,observed,ICCF centroid vs V,10.68,7.76,13.71,Bentz et al. 2010 ApJ 716 993
+NGC 5548,Hbeta,observed,ICCF centroid vs V,4.17,2.84,5.07,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2009)
+NGC 5548,Halpha,observed,ICCF centroid vs V,11.45,9.96,12.27,Bentz et al. 2010 ApJ 716 993
+NGC 6814,Hbeta,observed,ICCF centroid vs V,6.46,5.5,7.4,Bentz et al. 2010 ApJ 716 993 (Hβ orig. Bentz 2009)
+NGC 6814,Halpha,observed,ICCF centroid vs V,9.57,7.85,11.8,Bentz et al. 2010 ApJ 716 993
+MCG -06-30-15,Hbeta,recalibrated,ICCF peak,6.38,3.69,9.45,Hu et al. 2016 ApJ 832 197

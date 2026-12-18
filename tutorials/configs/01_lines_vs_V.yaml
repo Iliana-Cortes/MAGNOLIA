@@ -1,7 +1,7 @@
 # Arp 151: Hβ and Hα against the V band (tutorial 01, from the command line).
 #   magnolia check 01_lines_vs_V.yaml
 #   magnolia run 01_lines_vs_V.yaml
-# As in the paper, the two outlier spectra are kept here (see 02 and 03 for `drop`).
+# All 43 spectra, as in the paper.
 
 spectral_model: ../data/arp151_components.csv
 filters: ../data/arp151_filters.csv
